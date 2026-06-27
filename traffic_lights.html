@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Traffic Light - Fixed</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gray-200 flex justify-center items-center h-screen">
+
+    <div class="bg-gray-800 p-4 rounded-lg shadow-lg">
+        <div class="space-y-4">
+            <!-- Red Light -->
+            <div id="red" class="w-20 h-20 bg-red-600 rounded-full mx-auto opacity-40"></div>
+            <!-- Yellow Light -->
+            <div id="yellow" class="w-20 h-20 bg-yellow-600 rounded-full mx-auto opacity-40"></div>
+            <!-- Green Light -->
+            <div id="green" class="w-20 h-20 bg-green-500 rounded-full mx-auto opacity-40"></div>
+        </div>
+    </div>
+
+    <script>
+        // Get the light elements
+        const redLight = document.getElementById('red');
+        const yellowLight = document.getElementById('yellow');
+        const greenLight = document.getElementById('green');
+
+        // Function to turn off all lights (set to low opacity)
+        function turnOffLights() {
+            redLight.classList.remove('opacity-100');
+            yellowLight.classList.remove('opacity-100');
+            greenLight.classList.remove('opacity-100');
+            redLight.classList.add('opacity-40');
+            yellowLight.classList.add('opacity-40');
+            greenLight.classList.add('opacity-40');
+        }
+
+        // Function to turn on a specific light (full opacity)
+        function turnOnLight(light) {
+            light.classList.remove('opacity-40');
+            light.classList.add('opacity-100');
+        }
+
+        // Traffic light sequence
+        function cycleLights() {
+            // Step 1: Red light on for 3 seconds
+            turnOffLights();
+            turnOnLight(redLight);
+
+            setTimeout(() => {
+                // Step 2: Yellow light on for 1.5 seconds (after red)
+                turnOffLights();
+                turnOnLight(yellowLight);
+
+                setTimeout(() => {
+                    // Step 3: Green light on for 3 seconds
+                    turnOffLights();
+                    turnOnLight(greenLight);
+
+                    setTimeout(() => {
+                        // Step 4: Yellow light on for 1.5 seconds (before red again)
+                        turnOffLights();
+                        turnOnLight(yellowLight);
+
+                        // After yellow, restart the cycle
+                        setTimeout(() => {
+                            cycleLights();
+                        }, 1500);
+                    }, 3000);
+                }, 1500);
+            }, 3000);
+        }
+
+        // Start the traffic light cycle
+        cycleLights();
+    </script>
+
+</body>
+</html>
